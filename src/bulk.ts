@@ -189,6 +189,9 @@ async function main(): Promise<void> {
     await processWithConcurrency(toSubmit, SUBMIT_CONCURRENCY, async (job) => {
       try {
         const s = await submitOne(job);
+        // push + saveManifest run synchronously between awaits, so concurrent
+        // workers cannot interleave between them — each save includes every
+        // entry pushed up to this point.
         submitted.push(s);
         saveManifest(manifestPath, submitted);
       } catch (err) {
@@ -198,6 +201,9 @@ async function main(): Promise<void> {
     });
     if (submitFailed > 0 && submitted.length === existing.length) {
       throw new Error(`All ${submitFailed} submits failed; nothing to poll`);
+    }
+    if (submitFailed > 0) {
+      console.warn(`Submitted ${submitted.length - existing.length}/${toSubmit.length}, ${submitFailed} failed`);
     }
   }
 
