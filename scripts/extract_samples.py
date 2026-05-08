@@ -46,7 +46,7 @@ def main() -> None:
             continue
 
         if samples.ndim > 1:
-            samples = samples.mean(axis=1)
+            samples = librosa.to_mono(samples)
 
         if src_sr != TARGET_SR:
             samples = librosa.resample(samples, orig_sr=src_sr, target_sr=TARGET_SR)
