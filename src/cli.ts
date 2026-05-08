@@ -1,4 +1,6 @@
 import { writeFileSync } from "node:fs";
+import { generateSpeech } from "./tts.ts";
+import { wavToMp3 } from "./mp3.ts";
 
 interface Args {
   text: string;
@@ -52,14 +54,11 @@ async function main(): Promise<void> {
   const args = parseArgs(process.argv.slice(2));
   const start = Date.now();
 
-  const { generateSpeech } = await import("./tts.ts");
-
   console.log(`Generating: "${args.text}"`);
   let audio = await generateSpeech(args.text);
   let ext = "wav";
 
   if (args.mp3) {
-    const { wavToMp3 } = await import("./mp3.ts");
     audio = await wavToMp3(audio);
     ext = "mp3";
   }

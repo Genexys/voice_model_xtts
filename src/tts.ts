@@ -1,17 +1,15 @@
 import { requireEnv } from "./env.ts";
 
-const env = requireEnv(["RUNPOD_ENDPOINT_ID", "RUNPOD_API_KEY", "VOICE_SAMPLE_URL"] as const);
-
-const RUNSYNC_URL = `https://api.runpod.ai/v2/${env.RUNPOD_ENDPOINT_ID}/runsync`;
-
 interface RunpodResponse {
   status: string;
   output?: { audio?: string };
-  error?: unknown;
 }
 
 export async function generateSpeech(text: string): Promise<Buffer> {
-  const res = await fetch(RUNSYNC_URL, {
+  const env = requireEnv(["RUNPOD_ENDPOINT_ID", "RUNPOD_API_KEY", "VOICE_SAMPLE_URL"] as const);
+  const url = `https://api.runpod.ai/v2/${env.RUNPOD_ENDPOINT_ID}/runsync`;
+
+  const res = await fetch(url, {
     method: "POST",
     headers: {
       Authorization: `Bearer ${env.RUNPOD_API_KEY}`,
