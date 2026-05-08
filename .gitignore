@@ -1,0 +1,14 @@
+node_modules/
+.env
+samples/
+output/
+voice/
+*.wav
+*.mp3
+.DS_Store
+.bun/
+dist/
+__pycache__/
+.venv/
+.python-version
+.uv-cache/

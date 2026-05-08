@@ -1,0 +1,16 @@
+{
+  "name": "voice-model-xtts",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "tts": "bun src/cli.ts",
+    "bulk": "bun src/bulk.ts",
+    "balance": "bun src/balance.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "typescript": "^5.5.0"
+  }
+}
