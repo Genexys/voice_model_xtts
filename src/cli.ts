@@ -1,6 +1,4 @@
 import { writeFileSync } from "node:fs";
-import { generateSpeech } from "./tts.ts";
-import { wavToMp3 } from "./mp3.ts";
 
 interface Args {
   text: string;
@@ -20,6 +18,9 @@ function parseArgs(argv: string[]): Args {
     } else if (arg === "--out") {
       const next = argv[i + 1];
       if (!next) throw new Error("--out requires a value");
+      if (next.startsWith("--")) {
+        throw new Error(`--out requires a value, got flag: ${next}`);
+      }
       out = next;
       i++;
     } else if (arg === "--help" || arg === "-h") {
@@ -51,11 +52,14 @@ async function main(): Promise<void> {
   const args = parseArgs(process.argv.slice(2));
   const start = Date.now();
 
+  const { generateSpeech } = await import("./tts.ts");
+
   console.log(`Generating: "${args.text}"`);
   let audio = await generateSpeech(args.text);
   let ext = "wav";
 
   if (args.mp3) {
+    const { wavToMp3 } = await import("./mp3.ts");
     audio = await wavToMp3(audio);
     ext = "mp3";
   }
